@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEXNOLOGIYALAR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Technology by AZIK</h1>
+        <nav>
+            <a href="#">Bosh sahifa</a>
+            <a href="#">Texnologiya</a>
+            <a href="#">Hayot</a>
+            <a href="#">Yangiliklar</a>
+            <a href="#">Aloqa</a>
+        </nav>
+        <div class="search-box">
+            <input type="text" placeholder="Qidiruv...">
+            <button>🔍</button>
+        </div>
+    </header>
+
+    <!-- Asosiy qism -->
+    <main>
+        <article>
+            <img src=https://wallpapers.com/images/hd/computer-chip-coolest-desktop-h8pqjr6jem05hrge.jpg" alt="AI intellekt">
+            <h2>Texnologiya olamidagi yangiliklar</h2>
+            <p class="date">7-oktabr, 2025</p>
+            <p>Texnologiya kun sayin rivojlanmoqda. Sun’iy intellekt, avtomatlashtirilgan tizimlar va raqamli xavfsizlik sohalarida yangiliklar ko‘p.</p>
+            <a href="#" class="btn">To‘liq o‘qish</a>
+        </article>
+
+        <article>
+            <img src="https://picsum.photos/800/300?random=2" alt="maqola rasmi">
+            <h2>Hayot tarzi: samarali kun uchun maslahatlar</h2>
+            <p class="date">5-oktabr, 2025</p>
+            <p>Har bir kunni unumli o‘tkazish uchun rejali ish yuritish, sog‘lom ovqatlanish va dam olish muhim ahamiyatga ega.</p>
+            <a href="#" class="btn">To‘liq o‘qish</a>
+        </article>
+
+        <article>
+            <img src=https://gov.cap.ru/Content2022/news/202209/22/Original/it-14-fe28e600591382e800db992da8ff5fe5d101c2ec.jpg" alt="maqola rasmi">
+            <h2>Yangiliklar: O‘zbekistonda IT sohasida o‘sish</h2>
+            <p class="date">3-oktabr, 2025</p>
+            <p>So‘nggi yillarda O‘zbekistonda dasturchilar soni va IT markazlari keskin oshib bormoqda. Bu iqtisodiyot uchun yangi imkoniyatlar demakdir.</p>
+            <a href="#" class="btn">To‘liq o‘qish</a>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Azik Blogi | Barcha huquqlar himoyalangan.</p>
+    </footer>
+<script>
+    // Qidiruv funksiyasi
+    const searchInput = document.querySelector(".search-box input");
+    const articles = document.querySelectorAll("article");
+
+    searchInput.addEventListener("keyup", function () {
+        const searchText = this.value.toLowerCase();
+
+        articles.forEach(article => {
+            const text = article.textContent.toLowerCase();
+            if (text.includes(searchText)) {
+                article.style.display = "block";
+            } else {
+                article.style.display = "none";
+            }
+        });
+    });
+</script>
+</body>
+</html>
