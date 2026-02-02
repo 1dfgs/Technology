@@ -19,14 +19,14 @@
         </nav>
         <div class="search-box">
             <input type="text" placeholder="Qidiruv...">
-            <button>🔍</button>
+            <button type="button">🔍</button>
         </div>
     </header>
 
     <!-- Asosiy qism -->
     <main>
         <article>
-            <img src=https://wallpapers.com/images/hd/computer-chip-coolest-desktop-h8pqjr6jem05hrge.jpg" alt="AI intellekt">
+            <img src="https://wallpapers.com/images/hd/computer-chip-coolest-desktop-h8pqjr6jem05hrge.jpg" alt="AI intellekt">
             <h2>Texnologiya olamidagi yangiliklar</h2>
             <p class="date">7-oktabr, 2025</p>
             <p>Texnologiya kun sayin rivojlanmoqda. Sun’iy intellekt, avtomatlashtirilgan tizimlar va raqamli xavfsizlik sohalarida yangiliklar ko‘p.</p>
@@ -42,7 +42,7 @@
         </article>
 
         <article>
-            <img src=https://gov.cap.ru/Content2022/news/202209/22/Original/it-14-fe28e600591382e800db992da8ff5fe5d101c2ec.jpg" alt="maqola rasmi">
+            <img src="https://gov.cap.ru/Content2022/news/202209/22/Original/it-14-fe28e600591382e800db992da8ff5fe5d101c2ec.jpg" alt="maqola rasmi">
             <h2>Yangiliklar: O‘zbekistonda IT sohasida o‘sish</h2>
             <p class="date">3-oktabr, 2025</p>
             <p>So‘nggi yillarda O‘zbekistonda dasturchilar soni va IT markazlari keskin oshib bormoqda. Bu iqtisodiyot uchun yangi imkoniyatlar demakdir.</p>
@@ -54,23 +54,28 @@
     <footer>
         <p>&copy; 2025 Azik Blogi | Barcha huquqlar himoyalangan.</p>
     </footer>
+
 <script>
     // Qidiruv funksiyasi
     const searchInput = document.querySelector(".search-box input");
     const articles = document.querySelectorAll("article");
 
-    searchInput.addEventListener("keyup", function () {
-        const searchText = this.value.toLowerCase();
+    // safety check in case element is missing
+    if (searchInput) {
+        // listen to input for better responsiveness (works for paste too)
+        searchInput.addEventListener("input", function () {
+            const searchText = this.value.trim().toLowerCase();
 
-        articles.forEach(article => {
-            const text = article.textContent.toLowerCase();
-            if (text.includes(searchText)) {
-                article.style.display = "block";
-            } else {
-                article.style.display = "none";
-            }
+            articles.forEach(article => {
+                const text = article.textContent.toLowerCase();
+                if (searchText === "" || text.includes(searchText)) {
+                    article.style.display = "block";
+                } else {
+                    article.style.display = "none";
+                }
+            });
         });
-    });
+    }
 </script>
 </body>
 </html>
